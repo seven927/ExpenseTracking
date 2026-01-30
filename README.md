@@ -1,6 +1,10 @@
 # ExpenseTracking
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.2.16.
+This project uses [Angular CLI](https://github.com/angular/angular-cli) version 20.x (upgraded from 16.x).
+
+## Prerequisites
+
+- **Node.js**: v20.19+, v22.12+, or v24+ (required by Angular 20). Check your version with `node -v`. If needed, install from [nodejs.org](https://nodejs.org/) or use [nvm](https://github.com/nvm-sh/nvm).
 
 ## Development server
 

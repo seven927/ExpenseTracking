@@ -1,9 +1,13 @@
 import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { CommonModule, CurrencyPipe, DecimalPipe } from '@angular/common';
+import { MatCardModule } from '@angular/material/card';
 import { startOfMonth, endOfMonth, subMonths, subDays, startOfDay, endOfDay } from 'date-fns';
 import { ExpenseService } from '../../core/services/expense.service';
 import { CategoryService } from '../../core/services/category.service';
 import { Expense } from '../../core/interfaces/expense.interface';
 import { Category } from '../../core/interfaces/category.interface';
+import { PeriodPickerComponent } from '../../shared/components/period-picker/period-picker.component';
+import { CategoryBadgeComponent } from '../../shared/components/category-badge/category-badge.component';
 
 export type PeriodPreset = 'thisMonth' | 'lastMonth' | 'last7';
 
@@ -19,6 +23,14 @@ export interface CategoryTotal {
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true,
+  imports: [
+    CommonModule,
+    MatCardModule,
+    PeriodPickerComponent,
+    CurrencyPipe,
+    DecimalPipe,
+  ],
 })
 export class DashboardComponent implements OnInit {
   startDate: Date = startOfMonth(new Date());

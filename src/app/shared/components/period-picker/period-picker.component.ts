@@ -1,4 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { MatButtonModule } from '@angular/material/button';
 
 export type PeriodPreset = 'thisMonth' | 'lastMonth' | 'last7';
 
@@ -6,6 +8,8 @@ export type PeriodPreset = 'thisMonth' | 'lastMonth' | 'last7';
   selector: 'app-period-picker',
   templateUrl: './period-picker.component.html',
   styleUrls: ['./period-picker.component.scss'],
+  standalone: true,
+  imports: [CommonModule, MatButtonModule],
 })
 export class PeriodPickerComponent {
   @Input() selected: PeriodPreset = 'thisMonth';

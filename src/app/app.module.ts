@@ -25,15 +25,14 @@ import { PeriodPickerComponent } from './shared/components/period-picker/period-
 import { CategoryBadgeComponent } from './shared/components/category-badge/category-badge.component';
 
 @NgModule({
-  declarations: [
+  declarations: [],
+  imports: [
     AppComponent,
     CalendarViewComponent,
     ExpenseEntryDialogComponent,
     DashboardComponent,
     PeriodPickerComponent,
     CategoryBadgeComponent,
-  ],
-  imports: [
     BrowserModule,
     BrowserAnimationsModule,
     ReactiveFormsModule,

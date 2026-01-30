@@ -1,5 +1,7 @@
 import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { CommonModule, DatePipe } from '@angular/common';
 import { CalendarEvent } from 'calendar-utils';
+import { CalendarModule } from 'angular-calendar';
 import { startOfMonth, endOfMonth, startOfDay, endOfDay } from 'date-fns';
 import { Subject } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
@@ -8,6 +10,8 @@ import { CategoryService } from '../../core/services/category.service';
 import { Expense } from '../../core/interfaces/expense.interface';
 import { Category } from '../../core/interfaces/category.interface';
 import { MatDialog } from '@angular/material/dialog';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 import { ExpenseEntryDialogComponent } from './expense-entry-dialog/expense-entry-dialog.component';
 
 @Component({
@@ -15,6 +19,14 @@ import { ExpenseEntryDialogComponent } from './expense-entry-dialog/expense-entr
   templateUrl: './calendar-view.component.html',
   styleUrls: ['./calendar-view.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: true,
+  imports: [
+    CommonModule,
+    CalendarModule,
+    MatButtonModule,
+    MatIconModule,
+    DatePipe,
+  ],
 })
 export class CalendarViewComponent implements OnInit {
   viewDate = new Date();
