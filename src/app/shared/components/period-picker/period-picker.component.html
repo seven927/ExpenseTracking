@@ -1,0 +1,9 @@
+<div class="flex flex-wrap items-center gap-2">
+  <button
+    *ngFor="let p of presets"
+    mat-stroked-button
+    [color]="selected === p.value ? 'primary' : ''"
+    (click)="select(p.value)">
+    {{ p.label }}
+  </button>
+</div>

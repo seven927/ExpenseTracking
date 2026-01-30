@@ -1,0 +1,10 @@
+<mat-toolbar color="primary" class="flex gap-4">
+  <span class="font-semibold">Expense Tracker</span>
+  <a mat-button routerLink="/" routerLinkActive="mat-accent" [routerLinkActiveOptions]="{ exact: true }">
+    Calendar
+  </a>
+  <a mat-button routerLink="/dashboard" routerLinkActive="mat-accent">Dashboard</a>
+</mat-toolbar>
+<main class="p-0">
+  <router-outlet></router-outlet>
+</main>

@@ -1,0 +1,8 @@
+<span
+  *ngIf="category || label"
+  class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-sm font-medium"
+  [style.background-color]="category && category.color ? (category.color + '30') : null"
+  [style.color]="category?.color ?? '#374151'">
+  <mat-icon *ngIf="category?.icon" class="text-base w-4 h-4">{{ category?.icon }}</mat-icon>
+  {{ label ?? category?.name ?? '' }}
+</span>
